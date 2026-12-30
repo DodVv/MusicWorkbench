@@ -1,0 +1,17 @@
+﻿MusicWorkbench V7 — 组件说明
+
+本桌面版包含经修改的 Fretveil 1.4.0，原作者 Kloping。
+原项目 https://github.com/hey-kloping/Fretveil
+桌面集成、分轨交接、Solo 分析和校谱交互为此版本增加或调整的功能。
+所附组件的版权和各自许可证由原权利人保留。
+
+Engine/webview  Microsoft WebView2 SDK 1.0.3650.58，含 LICENSE.txt、NOTICE.txt
+Engine/runtime/py312、py313  Python 解释器及其 LICENSE.txt。依赖与版权文件见各自 Lib/site-packages 子目录。
+Engine/runtime/node  Node.js，含 LICENSE
+Engine/runtime/ffmpeg  FFmpeg 8.1.2 essentials 64-bit。独立调用的未修改命令行程序，GPL v3。完整版本号、来源和编译配置见该目录的 README.txt 与 LICENSE。
+发布者 https://www.gyan.dev/ffmpeg/builds/
+对应核心源码 https://github.com/FFmpeg/FFmpeg/tree/38b88335f9
+Engine/runtime/torch  Demucs 六声部权重，用于生成五轨。分轨模型说明及许可见 Engine/Fretveil/models/demucs
+Engine/Fretveil/models  Basic Pitch ONNX、torchcrepe 0.0.24 Tiny、GeneralUser GS。许可见同目录 LICENSE-basic-pitch、LICENSE-torchcrepe、GeneralUser-LICENSE.txt
+Engine/Fretveil/static  字体、图标的授权文件见本目录和 fonts
+Engine/Fretveil/node_modules  alphaTab、PDFKit、SpessaSynth Core 等，许可及对应版本见各包的 LICENSE、package.json 和 Engine/Fretveil/package-lock.json

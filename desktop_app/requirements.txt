@@ -1,0 +1,15 @@
+# 音频分轨桌面工具 - 依赖（全量锁定版本）
+# 锁版本原因：demucs 对 torch/numpy 版本敏感，换机部署时必须保证与验证环境一致。
+# 以下版本来自实际跑通分离验证的虚拟环境（2026-07-20 pip freeze 实测）。
+#
+# 环境：Python 3.13 + Windows
+# 注意：torch 此处为 CPU 版；有独显的机器请改装 CUDA 版 torch
+# （推理速度提升 10-20 倍，引擎会自动检测使用）。
+
+PySide6==6.11.1        # Qt6 桌面 UI 框架（LGPL，商用需保持动态链接）
+demucs==4.1.0          # Meta 开源音源分离，htdemucs_6s 模型（MIT 协议）
+torch==2.13.0          # PyTorch（CPU 版，验证环境实测版本）
+torchaudio==2.11.0     # 重采样等音频张量操作
+soundfile==0.14.0      # 音频解码 + FLAC 分轨写盘（libsndfile 绑定）
+sounddevice==0.5.5     # 内存混音播放（PortAudio 绑定）
+numpy==2.5.1           # 数值计算

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+runtime/
+var/
+projects/
+.env
+*.log
+/Release/
+/DesktopBuild-v7/deps/
+/DesktopBuild-v7/MusicWorkbench/
+/DesktopBuild-v7/src/SetupVersion.cs

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee"><meta name="description" content="声间，一个把音乐轻轻拆开的手绘音频工作台。">
+  <title>MusicWorkbench V7 · 分轨与吉他谱</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M4 15V8m5 12V4m5 13V7m5 8V9"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9l-2 12H3V7Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 4 2 2v4l4 3 3-1 3 1 4-3v-4l2-2-2-4-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 9a4 4 0 0 1 4-4h11m-4-4 4 4-4 4M20 15a4 4 0 0 1-4 4H5m4-4-4 4 4 4"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="m4 9 4-.2L13 5v14l-5-4H4Zm13-1c3 3 3 5 0 8m3-11c4 4 4 10 0 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 5L20 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M10 17V5l10-2v12M10 8l10-2"/><ellipse cx="6" cy="18" rx="4" ry="3"/><ellipse cx="16" cy="16" rx="4" ry="3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c0-4 7-3 6 0-.4 2-3 2-3 5m0 3h.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+</defs></svg>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#studio" aria-label="声间首页"><img src="assets/mark.svg" alt="" width="45" height="45"><span>声间<small>SOUND SKETCH</small></span></a>
+    <div class="side-label">你的音乐小天地</div>
+    <nav aria-label="主导航">
+      <button class="nav-item active" data-view="studio"><svg><use href="#i-studio"/></svg>分轨工作台<span class="nav-doodle">↗</span></button>
+      <button class="nav-item" data-view="guitar" title="吉他扒谱"><svg><use href="#i-note"/></svg>吉他扒谱</button>
+      <button class="nav-item" data-view="projects"><svg><use href="#i-folder"/></svg>我的作品<span id="project-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="presets"><svg><use href="#i-sliders"/></svg>混音预设</button>
+      <button class="nav-item" data-view="settings"><svg><use href="#i-settings"/></svg>偏好设置</button>
+    </nav>
+    <div class="side-note"><span class="tape"></span><svg class="note-spark"><use href="#i-spark"/></svg><p>每一首歌，<br>都有不止一种听法。</p><span class="handwritten">make room for music ♡</span></div>
+    <div class="sidebar-bottom"><button class="quiet" id="help-button"><svg><use href="#i-help"/></svg>使用小贴士</button><div class="engine-badge"><span id="connection-dot" class="dot"></span><span id="connection-text">正在连接引擎</span></div><small>用一点好奇，听见更多。 <span>✳</span></small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">我的空间 <span>/</span> <strong id="page-title">分轨工作台</strong></div><div class="topbar-right"><span class="local-tag"><span class="dot"></span>本地创作，安心聆听</span><button class="avatar" aria-label="查看设置" data-go="settings">♪</button></div></header>
+    <div id="service-alert" role="status"><span>正在连接本机服务…</span><button type="button" class="text-button" id="reconnect">重新连接</button></div>
+    <section id="view-studio" class="page-view">
+      <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="tiny-star">✳</span> MUSIC WORKBENCH</div><h1>从一段独奏，<br>到一份<span class="underline-doodle">吉他谱。</span></h1><p>从完整录音中提取吉他，或导入已有的吉他轨。<br>对照原视频校谱，导出 Guitar Pro、MIDI 和 PDF。</p><button class="button ink" type="button" data-go="guitar" id="goto-guitar">吉他扒谱 <svg><use href="#i-arrow"/></svg></button></div><img class="hero-art" src="assets/listening.svg" alt="手绘耳机、唱片和飞舞的音符"></div>
+      <div class="guitar-intro" hidden>
+        <div><h1>吉他扒谱</h1><p>导入吉他录音或视频，生成可编辑的六线谱。</p></div>
+        <a id="guitar-library" class="button outline" hidden>打开谱库 ↗</a>
+      </div>
+      <div class="workspace-grid">
+        <div class="workspace-main">
+          <section class="paper upload-card" aria-labelledby="upload-title"><div class="section-heading"><h2 id="upload-title"><span class="step">01</span>导入音频或视频</h2><span class="caption"><span id="weight-state" role="status">正在读取本地模型…</span></span></div>
+            <div id="guitar-modes" hidden>
+              <button type="button" data-source="direct"><strong>独奏或已有吉他轨</strong><small>直通导入，跳过分轨</small></button>
+              <button type="button" data-source="htdemucs_6s"><strong>带伴奏的录音</strong><small>先分轨，自动选吉他</small></button>
+            </div>
+            <div class="dropzone" id="dropzone"><div class="upload-sketch"><svg><use href="#i-upload"/></svg><span>♪</span></div><div class="drop-copy"><strong>拖进来，就从这里开始</strong><p>支持 WAV、FLAC、MP3、MP4、MOV、MKV 等 · 最大 512 MB</p></div><button class="button ink" id="choose-files">选择文件<svg><use href="#i-plus"/></svg></button><input id="file-input" type="file" accept=".mp4,.mov,.m4v,.webm,.mkv,.mp3,.wav,.flac,.m4a,.aac,.ogg" multiple hidden></div>
+            <p id="file-summary" role="status" hidden></p>
+            <div class="upload-options"><label class="model-control"><svg><use href="#i-spark"/></svg><select id="model-select" aria-label="分离模型"><option value="direct">已有吉他轨 · 直通</option><option value="htdemucs_6s">精细分轨 · 五轨</option><option value="htdemucs">速度优先 · 四轨</option><option value="htdemucs_ft">细节优先 · 四轨</option></select></label><span class="cpu-badge" id="device-badge">引擎连接中</span><button class="button outline" id="start-jobs">仅分轨</button>
+              <button type="button" class="button ink" id="auto-tab" disabled>分轨并扒谱 <svg><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="model-info"><p class="caption" id="model-note" role="status"></p><div class="model-actions"><button id="model-details" type="button" class="text-button" hidden>模型详情</button>
+                <button id="refresh-models" type="button" class="text-button">刷新模型</button></div>
+            </div>
+            <p class="caption" id="server-note" hidden>新版后台将在下次启动时生效。请等任务完成后重新打开桌面工作台，即可使用后台扒谱和把位设置。</p>
+            <details class="score-settings" id="auto-options" hidden></details>
+            <div class="auto-status" id="auto-status" hidden>
+              <span id="auto-message" role="status"></span>
+              <button id="auto-locate" class="text-button" type="button">查看进度 ↓</button>
+            </div>
+          </section>
+          <section class="paper mixer-card" aria-labelledby="mixer-title"><div class="section-heading mixer-heading"><h2 id="mixer-title"><span class="step">02</span>分轨试听与混音</h2><button id="sample-button" class="text-button">打开试听小样 <span>↗</span></button></div>
+            <div class="song-heading"><div class="album-art"><svg><use href="#i-note"/></svg></div><div class="song-info"><h3 id="song-title">准备好，听点不一样的</h3><div id="song-meta">导入音频，或打开内置合成小样试一试</div></div><span class="sample-label" id="sample-label" hidden>试听小样</span><button class="icon-button" id="save-project" title="保存当前项目" aria-label="保存当前项目"><svg><use href="#i-folder"/></svg></button></div>
+            <div class="track-topline"><span>音轨 / TRACKS</span><span>S 独奏 · M 静音</span><span>音量</span></div><div id="tracks" class="track-list"><div class="mixer-empty"><svg><use href="#i-studio"/></svg><p>让每一层声音，都有自己的位置。</p><button class="text-button" id="empty-sample">先听一段小样 →</button></div></div>
+            <div class="mixer-footer"><div><span class="dot mint"></span><span id="mixer-status">等待音轨</span></div><button class="text-button" id="reset-mix">重置混音 ↺</button></div>
+            <div class="mixer-tools"><button class="button outline" id="save-preset"><svg><use href="#i-sliders"/></svg>存为预设</button><button class="button purple" id="export-button"><svg><use href="#i-download"/></svg>导出你的声音</button></div>
+          </section>
+          <section class="paper score-card" aria-labelledby="score-title">
+            <div class="section-heading"><h2 id="score-title"><span class="step">03</span>吉他六线谱</h2>
+              <a class="text-button" id="score-library" hidden>谱库 ↗</a>
+            </div>
+            <div class="score-controls">
+              <label>识别音轨<select id="score-track" disabled></select></label>
+              <label>速度 BPM<input id="score-bpm" type="number" min="35" max="240" placeholder="自动"></label>
+              <button class="button purple" id="score-run" disabled>生成六线谱</button>
+              <button class="text-button" id="score-cancel" hidden>取消扒谱</button>
+              <button class="button ink" id="score-open" hidden>打开谱面 ↗</button>
+              <button class="button ink" id="score-edit" hidden>直接编辑 ↗</button>
+              <button class="text-button" type="button" id="score-previous" hidden>切换上一版</button>
+            </div>
+            <div class="clip-row" id="score-range" hidden>
+              <button type="button" class="text-button" id="score-range-set">设置 A–B 选区</button>
+              <button type="button" class="text-button" id="score-restore-range" hidden>恢复上次选区</button>
+              <span class="caption" id="score-range-label">也可直接在波形上拖选 Solo 段落。</span>
+              <button type="button" class="button outline" id="score-clip" hidden>只扒选区</button>
+            </div>
+            <details class="score-settings" id="score-options" hidden></details>
+            <progress id="score-progress" max="1" hidden></progress>
+            <p class="caption" role="status" id="score-message">选择「分轨并扒谱」后会自动使用完整吉他轨。</p>
+          </section>
+        </div>
+        <aside class="right-rail">
+          <section class="paper queue-card"><div class="section-heading"><h2>处理队列 <span id="queue-count" class="count">0</span></h2><svg><use href="#i-clock"/></svg></div><p class="caption">点击已完成的任务切换录音。</p><div id="queue-list" class="queue-list"><div class="queue-empty"><svg><use href="#i-note"/></svg><p>这里还很安静</p><small>一次可以放进多首歌</small></div></div><button class="text-button queue-clear" id="clear-queue">清空等待任务</button></section>
+          <section class="sticky-note"><span class="tape"></span><div class="note-title">灵感便利贴 <span>✧</span></div><p>只留下鼓和贝斯，<br>试着给熟悉的旋律<br>换一种心情。</p><svg class="doodle-arrow" viewBox="0 0 160 55" aria-hidden="true"><path d="M12 13c18-12 41 23 64 17s24-24 13-23-13 26 10 26c17 1 28-8 40-20m-14 1 15-2-3 15"/></svg><span class="handwritten">try something new!</span></section>
+          <div class="mini-guide"><span class="mini-star">✳</span><p>关于声像 L / R<small>实验性吉他声像拆分，默认关闭。<br>它们不是两把独立吉他哦。</small></p></div>
+        </aside>
+      </div>
+    </section>
+    <section id="view-projects" class="page-view" hidden><div class="page-intro"><div class="eyebrow">YOUR LITTLE COLLECTION</div><h1>把灵感，好好<span class="underline-doodle">收藏。</span></h1><p>完成的分轨都在这里。随时回来，继续上次的声音实验。</p></div><div class="section-heading"><h2>我的作品</h2><button class="button outline" id="refresh-projects">刷新作品 ↻</button></div><div id="projects-grid" class="collection-grid"></div></section>
+    <section id="view-presets" class="page-view" hidden><div class="page-intro"><div class="eyebrow">A MOOD, SAVED.</div><h1>留住喜欢的<span class="underline-doodle">声音配方。</span></h1><p>收藏音量、独奏和静音组合。换一首歌，也能延续好心情。</p></div><div class="section-heading"><h2>混音预设</h2><button class="button outline" id="new-preset">保存当前混音 +</button></div><div id="presets-grid" class="collection-grid"></div></section>
+<section id="view-settings" class="page-view" hidden><div class="page-intro"><div class="eyebrow">MAKE YOURSELF AT HOME.</div><h1>舒服一点，<span class="underline-doodle">创作自在。</span></h1><p>选好你的设备，其他的，交给音乐。</p></div><form id="settings-form" class="paper settings-paper"><h2>计算与分离</h2><label class="form-row"><span>计算设备<small>自动模式优先使用可用的 NVIDIA GPU</small></span><select name="device"><option value="auto">自动选择</option><option value="cpu">CPU</option><option value="cuda">NVIDIA GPU / CUDA</option></select></label><label class="form-row"><span>默认分离模型<small>精细分轨保留吉他；钢琴并入其他轨道</small></span><select name="model"><option value="htdemucs_6s">精细分轨 · 五轨</option><option value="htdemucs">速度优先 · 四轨</option><option value="htdemucs_ft">细节优先 · 四轨</option></select></label><label class="form-row"><span>模型缓存位置<small>留空使用 Python 引擎默认路径</small></span><input name="model_cache_dir" placeholder="例如 D:\Models\torch"></label><h2>聆听与界面</h2><label class="form-row"><span>浏览器音频输出<small id="sink-help">使用浏览器与系统的默认音频设备</small></span><select id="sink-select"><option value="">系统默认</option></select></label><label class="form-row"><span>减少动画<small>也会自动遵循系统的减少动态效果设置</small></span><input id="reduce-motion" type="checkbox" role="switch"></label><div class="settings-actions"><button type="button" class="button outline" id="clear-data-button">清理本地数据</button><button type="button" class="button outline" id="diagnostics-button">下载诊断信息</button><button type="submit" class="button purple">保存设置<svg><use href="#i-check"/></svg></button></div><p id="settings-note" class="caption">设置仅在任务队列空闲时生效。</p></form></section>
+    <footer class="page-footer"><span>声间 · 给每一种声音，留一点空间。</span><span>MADE FOR LISTENING <span class="heart">♡</span></span></footer>
+  </main>
+</div>
+<section class="transport" aria-label="音频播放控制"><div class="transport-song"><div class="tiny-album">♫</div><div><strong id="transport-title">还没有正在试听的音乐</strong><small id="transport-subtitle">把一首歌，听成很多种可能</small></div></div><div class="transport-center"><div class="transport-buttons"><button class="icon-button" id="rewind" aria-label="回到开头"><svg><use href="#i-rewind"/></svg></button><button class="play-button" id="play" aria-label="播放" disabled><svg><use href="#i-play"/></svg></button><button class="icon-button" id="loop-toggle" aria-label="切换循环" aria-pressed="false"><svg><use href="#i-loop"/></svg></button><div class="ab-switch" role="group" aria-label="原曲与混音对比"><button id="mode-original" aria-pressed="false">原曲</button><button id="mode-mix" class="selected" aria-pressed="true">混音</button></div></div><div class="seek-row"><span id="current-time">0:00</span><input id="seek" aria-label="播放位置" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div><div class="transport-right"><button class="text-button" id="loop-range-button" title="设置循环起止时间">A–B 选区</button><svg><use href="#i-volume"/></svg><input id="master-volume" aria-label="总音量" type="range" min="0" max="100" value="75"></div></section>
+<dialog id="modal"><div class="dialog-heading"><h2 id="modal-title"></h2><button class="icon-button" id="close-modal" aria-label="关闭弹窗"><svg><use href="#i-close"/></svg></button></div><div id="modal-body"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js?v=8"></script>
+</body></html>
