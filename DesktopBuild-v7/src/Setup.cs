@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading;
 [assembly:AssemblyTitle("MusicWorkbench V7 Setup")]
 [assembly:AssemblyProduct("MusicWorkbench Desktop")]
-[assembly:AssemblyVersion("7.0.0.0")]
+[assembly:AssemblyVersion("7.0.1.0")]
 
 internal sealed class Install:Form {
  static string hash="__SHA__";
@@ -53,7 +53,7 @@ internal sealed class Install:Form {
   var intro=new Label{Text="吉他扒谱、分轨和校谱  ·  Windows 64 位\r\n内含本地模型和运行环境。请选择可写的短目录，建议预留 8 GB 空间。"};
   intro.SetBounds(32,85,550,58);
   folder.SetBounds(33,153,438,35);
-  folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs",name+"V7");
+  folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs",name+"V7.0.1");
   locate.SetBounds(482,150,92,33);
   locate.Text="选择位置";
   locate.FlatStyle=FlatStyle.Flat;
@@ -122,6 +122,7 @@ internal sealed class Install:Form {
   dynamic shortcutFile=shell.CreateShortcut(link);
   shortcutFile.TargetPath=Path.Combine(target,"MusicWorkbench.exe");
   shortcutFile.WorkingDirectory=target;
+  shortcutFile.IconLocation=shortcutFile.TargetPath + ",0";
   shortcutFile.Save();
  }
  async Task Begin(){

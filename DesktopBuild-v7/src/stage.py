@@ -1,7 +1,6 @@
 """Build from local audited trees, excluding user-generated files."""
 from pathlib import Path
 import shutil,hashlib,sys,re,json,os
-from PIL import Image,ImageDraw
 here=Path(__file__).resolve().parents[1]
 root=here.parent
 out=here/'MusicWorkbench'
@@ -75,13 +74,6 @@ web=deps/'webview'
 for f in [web/'lib/net462/Microsoft.Web.WebView2.Core.dll',web/'lib/net462/Microsoft.Web.WebView2.WinForms.dll',
           web/'runtimes/win-x64/native/WebView2Loader.dll',web/'LICENSE.txt',web/'NOTICE.txt']:
     copy(f,'webview/'+f.name)
-img=Image.new('RGBA',(256,256))
-dr=ImageDraw.Draw(img)
-dr.rounded_rectangle((6,6,250,250),radius=51,fill='#17292B',outline='#345356',width=6)
-for i,h in enumerate((40,79,124,85,156,98,56)):
-    x=44+i*26
-    dr.rounded_rectangle((x,130-h//2,x+14,130+h//2),7,fill='#92E0C3' if i!=4 else '#FFBF7E')
-img.save(here/'src/studio.ico',sizes=[(i,i) for i in [16,24,32,48,64,128,256]])
 files=[f for f in engine.rglob('*') if f.is_file()]
 print('files',len(files),'bytes',sum(f.stat().st_size for f in files),'longest',max((len(str(f.relative_to(out))),str(f.relative_to(out))) for f in files))
 print('media',[(str(f.relative_to(out)),f.stat().st_size) for f in files if f.suffix.lower() in ('.mp4','.mov','.wav','.mp3','.ogg','.flac','.mid','.gp','.gp5','.mkv','.avi')][:20])

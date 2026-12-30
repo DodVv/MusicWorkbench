@@ -1,12 +1,14 @@
+<img src="docs/musicworkbench-logo.png" alt="MusicWorkbench MW 标志" width="144">
+
 # MusicWorkbench V7
 
 MusicWorkbench 是 Windows 本地音频分轨与电吉他 Solo 扒谱工作台。导入本地视频后，可以从独奏直接生成六线谱，也可以先从带伴奏的录音中分离吉他轨。生成的谱可以对照原视频校对，再导出为 Guitar Pro、MIDI 或 PDF。
 
 ## 下载 Windows 版
 
-[下载 V7.0.0 Windows 64 位安装包（EXE，约 482 MB）](https://github.com/DodVv/MusicWorkbench/releases/download/v7.0.0/MusicWorkbench-V7-Setup-x64.exe)
+[下载 V7.0.1 Windows 64 位安装包（EXE，约 482 MB）](https://github.com/DodVv/MusicWorkbench/releases/download/v7.0.1/MusicWorkbench-V7-Setup-x64.exe)
 
-[下载免安装版（ZIP）](https://github.com/DodVv/MusicWorkbench/releases/download/v7.0.0/MusicWorkbench-V7-Windows-x64.zip) · [查看发布页和 SHA-256 校验文件](https://github.com/DodVv/MusicWorkbench/releases/tag/v7.0.0)
+[下载免安装版（ZIP）](https://github.com/DodVv/MusicWorkbench/releases/download/v7.0.1/MusicWorkbench-V7-Windows-x64.zip) · [查看发布页和 SHA-256 校验文件](https://github.com/DodVv/MusicWorkbench/releases/tag/v7.0.1)
 
 ![MusicWorkbench V7 桌面版吉他扒谱界面，显示两种导入方式、选择文件和直接扒谱按钮](docs/windows-guitar-workbench.jpg)
 
@@ -17,6 +19,8 @@ MusicWorkbench 是 Windows 本地音频分轨与电吉他 Solo 扒谱工作台�
 3. 使用免安装 ZIP 时，先把整个压缩包解压到本地短路径，再双击 `MusicWorkbench.exe`。请保留程序旁边的 `Engine` 文件夹。
 
 安装包已内置 Python、FFmpeg 和本地模型。程序依赖 .NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。启动时如提示缺少 WebView2，请安装微软的 Evergreen 运行时，再重新打开工作台。[微软官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/)
+
+如果已安装旧版，请先关闭旧版工作台。新版默认安装到独立的程序目录，作品和草稿仍可在新版打开。
 
 当前安装包未签名，Windows 可能提示发布者未经验证。可在发布页下载对应的 `.sha256` 文件，核对下载文件的 SHA-256。
 

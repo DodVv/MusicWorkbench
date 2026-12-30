@@ -18,7 +18,7 @@ using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
 [assembly: AssemblyTitle("MusicWorkbench")]
 [assembly: AssemblyProduct("MusicWorkbench Desktop")]
-[assembly: AssemblyVersion("7.0.0.0")]
+[assembly: AssemblyVersion("7.0.1.0")]
 internal static class Studio {
  public static string Root = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Engine");
  public static string Sdk = Path.Combine(Root,"webview");
